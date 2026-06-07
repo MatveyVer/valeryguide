@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Идеальное утро — 7 практик</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF6F0;
+    --warm: #F2EBE0;
+    --sand: #E2D5C3;
+    --terra: #C4956A;
+    --brown: #8B5E3C;
+    --dark: #2C1F14;
+    --muted: #9B8B7A;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* COVER PAGE */
+  .cover {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(196,149,106,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -150px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(196,149,106,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover-tag {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 40px;
+  }
+
+  .cover h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(52px, 10vw, 90px);
+    line-height: 1.05;
+    color: var(--cream);
+    margin-bottom: 24px;
+  }
+
+  .cover h1 em {
+    font-style: italic;
+    color: var(--terra);
+  }
+
+  .cover-sub {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    max-width: 340px;
+    margin: 0 auto 60px;
+  }
+
+  .cover-line {
+    width: 60px;
+    height: 1px;
+    background: var(--terra);
+    margin: 0 auto 60px;
+  }
+
+  .cover-bottom {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .sun-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 40px;
+    opacity: 0.7;
+  }
+
+  /* INTRO */
+  .intro {
+    padding: 80px 40px;
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .intro blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(22px, 4vw, 32px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--brown);
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+
+  .intro p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* PRACTICE PAGES */
+  .practice {
+    padding: 70px 40px;
+    max-width: 720px;
+    margin: 0 auto;
+    border-top: 1px solid var(--sand);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .practice-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--sand);
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  .practice-body {}
+
+  .practice-tag {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 10px;
+  }
+
+  .practice h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+
+  .practice-desc {
+    font-size: 15px;
+    color: #5C4A38;
+    margin-bottom: 28px;
+    line-height: 1.8;
+  }
+
+  .practice-steps {
+    list-style: none;
+    padding: 0;
+  }
+
+  .practice-steps li {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  .step-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terra);
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .practice-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    border: 1px solid var(--sand);
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+
+  .practice-insight {
+    margin-top: 20px;
+    padding: 18px 20px;
+    background: var(--warm);
+    border-left: 2px solid var(--terra);
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--brown);
+    line-height: 1.7;
+  }
+
+  /* ALTERNATING BG */
+  .practice.alt {
+    background: var(--warm);
+    max-width: 100%;
+    border-top: none;
+    border-bottom: none;
+    padding: 70px calc((100% - 720px) / 2 + 40px);
+  }
+
+  @media(max-width: 760px) {
+    .practice.alt { padding: 70px 40px; }
+  }
+
+  /* SCHEDULE */
+  .schedule-section {
+    padding: 80px 40px;
+    max-width: 720px;
+    margin: 0 auto;
+    border-top: 1px solid var(--sand);
+  }
+
+  .schedule-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 300;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .schedule-subtitle {
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 50px;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: var(--sand);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -34px; top: 8px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--terra);
+  }
+
+  .tl-time {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--terra);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .tl-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* AFFIRMATIONS */
+  .affirmations {
+    background: var(--dark);
+    padding: 80px 40px;
+    text-align: center;
+    color: var(--cream);
+  }
+
+  .affirmations h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 300;
+    margin-bottom: 8px;
+  }
+
+  .aff-sub {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terra);
+    margin-bottom: 50px;
+  }
+
+  .aff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .aff-card {
+    border: 1px solid rgba(196,149,106,0.3);
+    border-radius: 12px;
+    padding: 28px 20px;
+    text-align: left;
+  }
+
+  .aff-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.4;
+    color: var(--cream);
+    margin-bottom: 12px;
+  }
+
+  .aff-card span {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+
+  /* CLOSING */
+  .closing {
+    padding: 80px 40px;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .closing h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 24px;
+    color: var(--dark);
+  }
+
+  .closing p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    line-height: 1.8;
+  }
+
+  .handle {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--terra);
+    border-bottom: 1px solid var(--terra);
+    padding-bottom: 4px;
+  }
+
+  /* RESPONSIVE */
+  @media(max-width: 560px) {
+    .practice { grid-template-columns: 1fr; gap: 10px; }
+    .practice-num { text-align: left; font-size: 48px; }
+  }
+
+  @media print {
+    .cover { page-break-after: always; }
+    .practice { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-tag">Психологические практики</div>
+
+  <svg class="sun-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="32" cy="32" r="14" stroke="#C4956A" stroke-width="1.5"/>
+    <line x1="32" y1="4" x2="32" y2="12" stroke="#C4956A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="32" y1="52" x2="32" y2="60" stroke="#C4956A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="4" y1="32" x2="12" y2="32" stroke="#C4956A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="52" y1="32" x2="60" y2="32" stroke="#C4956A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="11.5" y1="11.5" x2="17" y2="17" stroke="#C4956A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="47" y1="47" x2="52.5" y2="52.5" stroke="#C4956A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="52.5" y1="11.5" x2="47" y2="17" stroke="#C4956A" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="17" y1="47" x2="11.5" y2="52.5" stroke="#C4956A" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+
+  <h1>Идеальное<br><em>утро</em></h1>
+  <p class="cover-sub">7 практик, которые изменят качество всего вашего дня</p>
+  <div class="cover-line"></div>
+  <p class="cover-bottom">Психология · Ресурс · Намерение</p>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <blockquote>«Как вы начинаете утро — так вы проживаете весь день»</blockquote>
+  <p>Эти 7 практик созданы не для идеальных людей с идеальным расписанием. Они для тех, кто хочет встречать день осознанно — не в режиме выживания, а в режиме выбора. Даже 20 минут, вложенных в себя с утра, меняют всё.</p>
+</div>
+
+<!-- PRACTICE 1 -->
+<div class="practice">
+  <div class="practice-num">01</div>
+  <div class="practice-body">
+    <div class="practice-tag">Тело и нервная система</div>
+    <h2>Правило первой минуты</h2>
+    <p class="practice-desc">Как только открываете глаза — не тянитесь к телефону. Первая минута задаёт нейронный тон всему дню. Мозг в состоянии пробуждения особенно восприимчив к сигналам: тревога или спокойствие, хаос или намерение.</p>
+    <ul class="practice-steps">
+      <li><span class="step-dot"></span><span>Лёжа в постели сделайте 3 медленных глубоких вдоха через нос, выдох через рот</span></li>
+      <li><span class="step-dot"></span><span>Мысленно произнесите одно слово, которое вы хотите взять в день: «спокойствие», «сила», «радость»</span></li>
+      <li><span class="step-dot"></span><span>Почувствуйте телом: руки, ноги, вес тела — вы здесь, вы живёте</span></li>
+    </ul>
+    <div class="practice-insight">Телефон — первый враг утреннего ресурса. Он сразу загружает тревожные новости, чужие жизни и список задач. Подарите себе хотя бы 10 минут до первого скролла.</div>
+    <span class="practice-time">⏱ 1–2 минуты</span>
+  </div>
+</div>
+
+<!-- PRACTICE 2 -->
+<div class="practice alt">
+  <div class="practice-num">02</div>
+  <div class="practice-body">
+    <div class="practice-tag">Психология · Позитивная нейронаука</div>
+    <h2>Дневник трёх благодарностей</h2>
+    <p class="practice-desc">Мозг по умолчанию настроен на поиск угроз — это эволюционная защита. Практика благодарности буквально перепрограммирует нейронные связи, повышая базовый уровень удовлетворённости жизнью (исследования Эммонса, Гарвард).</p>
+    <ul class="practice-steps">
+      <li><span class="step-dot"></span><span>Возьмите блокнот или заметки в телефоне — только после первых 10 минут утра</span></li>
+      <li><span class="step-dot"></span><span>Напишите 3 конкретные вещи, за которые вы благодарны прямо сейчас. Не абстрактно («жизнь»), а конкретно («тёплый кофе», «сон без будильника», «звонок подруги вчера»)</span></li>
+      <li><span class="step-dot"></span><span>Задержитесь на каждом пункте 15–20 секунд, по-настоящему почувствовав это</span></li>
+    </ul>
+    <div class="practice-insight">Эффект накапливается через 21 день. Мозг начинает автоматически замечать хорошее — не потому что жизнь стала лучше, а потому что изменился фильтр восприятия.</div>
+    <span class="practice-time">⏱ 5 минут</span>
+  </div>
+</div>
+
+<!-- PRACTICE 3 -->
+<div class="practice">
+  <div class="practice-num">03</div>
+  <div class="practice-body">
+    <div class="practice-tag">Тело · Энергия</div>
+    <h2>Стакан воды и 5 минут движения</h2>
+    <p class="practice-desc">За ночь тело теряет до 500 мл воды. Лёгкое обезвоживание снижает концентрацию и настроение ещё до первой чашки кофе. А 5 минут движения — это не тренировка, это сигнал телу: «мы живём, мы активны».</p>
+    <ul class="practice-steps">
+      <li><span class="step-dot"></span><span>Выпейте стакан воды комнатной температуры сразу после пробуждения, медленно, осознанно</span></li>
+      <li><span class="step-dot"></span><span>Сделайте любые 5 минут движения: потяжки в постели, суставная гимнастика, танец под одну песню</span></li>
+      <li><span class="step-dot"></span><span>Цель — не спорт, а «включить» тело. Улыбнитесь своему отражению — это не глупость, это нейробиология</span></li>
+    </ul>
+    <div class="practice-insight">Улыбка активирует те же зоны мозга, что и реальная радость. Мозг не всегда отличает «настоящую» эмоцию от телесного сигнала — используйте это.</div>
+    <span class="practice-time">⏱ 7–10 минут</span>
+  </div>
+</div>
+
+<!-- PRACTICE 4 -->
+<div class="practice alt">
+  <div class="practice-num">04</div>
+  <div class="practice-body">
+    <div class="practice-tag">Осознанность · Медитация</div>
+    <h2>Минута тишины и намерения</h2>
+    <p class="practice-desc">Намерение — это не список задач. Это ответ на вопрос: «Каким человеком я хочу быть сегодня?». Разница огромна: задачи выполняются механически, намерение создаёт внутренний компас на весь день.</p>
+    <ul class="practice-steps">
+      <li><span class="step-dot"></span><span>Сядьте удобно, закройте глаза. Несколько вдохов, чтобы успокоиться</span></li>
+      <li><span class="step-dot"></span><span>Спросите себя: «Что для меня важно сегодня? Как я хочу себя чувствовать?»</span></li>
+      <li><span class="step-dot"></span><span>Сформулируйте одно намерение: «Сегодня я выбираю спокойствие в ответ на стресс» / «Сегодня я присутствую в разговорах полностью»</span></li>
+    </ul>
+    <div class="practice-insight">Намерение — не аффирмация. Это не «у меня всё хорошо», а осознанный выбор. Мозг, получив направление с утра, подсознательно ищет пути его реализовать весь день.</div>
+    <span class="practice-time">⏱ 3–5 минут</span>
+  </div>
+</div>
+
+<!-- PRACTICE 5 -->
+<div class="practice">
+  <div class="practice-num">05</div>
+  <div class="practice-body">
+    <div class="practice-tag">Творчество · Поток сознания</div>
+    <h2>Утренние страницы</h2>
+    <p class="practice-desc">Метод Джулии Кэмерон: 3 страницы потока сознания от руки сразу после пробуждения. Это не дневник и не литература. Это «слив» всего лишнего — тревог, мыслей, незавершённых внутренних диалогов — на бумагу.</p>
+    <ul class="practice-steps">
+      <li><span class="step-dot"></span><span>Пишите всё, что приходит в голову, без цензуры, без перечитывания</span></li>
+      <li><span class="step-dot"></span><span>Если не знаете что писать — пишите «не знаю что писать» пока не появятся слова</span></li>
+      <li><span class="step-dot"></span><span>Не перечитывайте написанное хотя бы первые 8 недель. Цель — очищение, не анализ</span></li>
+    </ul>
+    <div class="practice-insight">Адаптация для занятых: достаточно одной страницы или даже 10 предложений. Главное — регулярность. Через 2–3 недели вы заметите, как голова становится «чище» к началу рабочего дня.</div>
+    <span class="practice-time">⏱ 10–15 минут</span>
+  </div>
+</div>
+
+<!-- PRACTICE 6 -->
+<div class="practice alt">
+  <div class="practice-num">06</div>
+  <div class="practice-body">
+    <div class="practice-tag">Планирование · Снижение тревоги</div>
+    <h2>Правило трёх задач</h2>
+    <p class="practice-desc">Длинный список дел создаёт хронический фоновый стресс. Психологи называют это «эффектом Зейгарник» — незавершённые задачи буквально «крутятся» в голове, потребляя когнитивный ресурс. Три — магическое число.</p>
+    <ul class="practice-steps">
+      <li><span class="step-dot"></span><span>Выберите 3 задачи на день — не 10, не 5, а именно 3 ключевые</span></li>
+      <li><span class="step-dot"></span><span>Одна должна двигать вас к важной цели, одна — неприятная, но нужная, одна — приятная или лёгкая</span></li>
+      <li><span class="step-dot"></span><span>Запишите их, закройте список и начните день. Остальное — бонус, не обязательство</span></li>
+    </ul>
+    <div class="practice-insight">Когда вы сделали 3 ключевых дела — день уже прожит не зря. Это меняет самооценку и снижает вечернее чувство «опять ничего не успела».</div>
+    <span class="practice-time">⏱ 3–5 минут</span>
+  </div>
+</div>
+
+<!-- PRACTICE 7 -->
+<div class="practice">
+  <div class="practice-num">07</div>
+  <div class="practice-body">
+    <div class="practice-tag">Ресурс · Удовольствие</div>
+    <h2>Ритуал только для себя</h2>
+    <p class="practice-desc">У каждого продуктивного, психологически устойчивого человека есть что-то одно в утреннем ритуале, что существует исключительно ради удовольствия. Не для пользы, не для результата — просто потому что нравится.</p>
+    <ul class="practice-steps">
+      <li><span class="step-dot"></span><span>Выберите своё: чашка любимого кофе выпитая медленно, 10 страниц книги, прогулка 10 минут, любимая музыка во время сборов</span></li>
+      <li><span class="step-dot"></span><span>Делайте это без телефона, без параллельных задач — полностью присутствуя</span></li>
+      <li><span class="step-dot"></span><span>Защищайте этот ритуал. Это не эгоизм — это психологическая гигиена</span></li>
+    </ul>
+    <div class="practice-insight">Когда утро содержит хоть что-то «только моё» — мозг начинает воспринимать его не как «надо вставать», а как «хочу вставать». Это меняет отношения с собственной жизнью.</div>
+    <span class="practice-time">⏱ 10–15 минут</span>
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="schedule-section">
+  <h2>Идеальное утро за 30 минут</h2>
+  <p class="schedule-subtitle">Пример расписания</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-time">6:00 — Пробуждение</div>
+      <div class="tl-title">Правило первой минуты</div>
+      <div class="tl-desc">3 вдоха, слово дня, тело в моменте</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">6:02 — Тело</div>
+      <div class="tl-title">Вода + 5 минут движения</div>
+      <div class="tl-desc">Запуск физических систем организма</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">6:10 — Психика</div>
+      <div class="tl-title">Три благодарности + намерение</div>
+      <div class="tl-desc">Перенастройка нейронного фона дня</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">6:17 — Планирование</div>
+      <div class="tl-title">Три задачи дня</div>
+      <div class="tl-desc">Закрыть список и освободить голову</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">6:22 — Удовольствие</div>
+      <div class="tl-title">Ритуал только для себя</div>
+      <div class="tl-desc">Кофе, книга, тишина — ваш выбор</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-time">6:30 — Начало дня</div>
+      <div class="tl-title">Вы уже в ресурсе</div>
+      <div class="tl-desc">День начат осознанно, а не в режиме выживания</div>
+    </div>
+  </div>
+</div>
+
+<!-- AFFIRMATIONS -->
+<div class="affirmations">
+  <h2>Утренние аффирмации</h2>
+  <p class="aff-sub">Выберите одну на сегодня</p>
+
+  <div class="aff-grid">
+    <div class="aff-card">
+      <p>Я выбираю, как реагировать на всё, что произойдёт сегодня</p>
+      <span>Сила выбора</span>
+    </div>
+    <div class="aff-card">
+      <p>Моей энергии достаточно для всего важного</p>
+      <span>Ресурс</span>
+    </div>
+    <div class="aff-card">
+      <p>Я позволяю себе быть человеком — не машиной</p>
+      <span>Принятие</span>
+    </div>
+    <div class="aff-card">
+      <p>Сегодня я замечаю красоту в обычных вещах</p>
+      <span>Присутствие</span>
+    </div>
+    <div class="aff-card">
+      <p>Я достойна заботы — прежде всего собственной</p>
+      <span>Самоценность</span>
+    </div>
+    <div class="aff-card">
+      <p>Этот день — чистая страница. Я сама пишу, что в ней будет</p>
+      <span>Намерение</span>
+    </div>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <h2>Утро — это не рутина.<br>Это практика любви к себе.</h2>
+  <p>Начните с одной практики. Не со всех семи сразу. Через неделю добавьте вторую. Через месяц вы не узнаете своё утро — и себя в нём.</p>
+  <p>Если этот материал был полезен — поделитесь им с подругой, которой он нужен прямо сейчас.</p>
+  <span class="handle">@veresh.lera</span>
+</div>
+
+</body>
+</html>
